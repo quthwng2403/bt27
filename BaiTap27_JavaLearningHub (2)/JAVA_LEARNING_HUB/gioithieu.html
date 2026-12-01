@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giới thiệu – JAVA LEARNING HUB</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.png" alt="Logo" />
+        <span>JAVA <span class="accent">LEARNING HUB</span></span>
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Trang chủ</a>
+        <a href="gioithieu.html" class="nav-link active">Giới thiệu</a>
+        <a href="ly-thuyet.html" class="nav-link">Chương học</a>
+        <a href="bai-tap.html" class="nav-link">Luyện tập</a>
+        <a href="kiem-tra.html" class="nav-link">Kiểm tra</a>
+        <a href="thi.html" class="nav-link">Thi</a>
+        <a href="trangchu.html" class="nav-link">Cá nhân</a>
+      </nav>
+      <div class="nav-actions">
+        <div id="navAuthArea"><a href="login.html" class="btn btn-accent btn-sm">Đăng nhập</a></div>
+        <button type="button" class="nav-toggle" id="navToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Trang chủ</a> / <span>Giới thiệu</span></div>
+      <h1>Giới thiệu hệ thống JAVA LEARNING HUB</h1>
+      <p>Giải pháp EdTech hỗ trợ giảng dạy, tự học, kiểm tra và thi thực hành môn Lập trình Java trực quan, chuẩn mực.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="grid-2 mb-3">
+        <div class="card-static">
+          <h2 style="color:var(--navy); margin-bottom:12px;">🎯 Sứ mệnh & Mục tiêu</h2>
+          <p class="text-muted mb-2">
+            <strong>JAVA LEARNING HUB</strong> được xây dựng nhằm giải quyết nhu cầu học tập đi đôi với thực hành của sinh viên chuyên ngành Công nghệ thông tin và hỗ trợ giảng viên quản lý bài tập, đề thi, bảng điểm tập trung.
+          </p>
+          <ul class="lesson-bullets">
+            <li>Hệ thống hóa kiến thức Java qua 8 chương từ cơ bản đến lập trình nâng cao.</li>
+            <li>Phân loại bài tập theo 4 mức độ: Dễ, Trung bình, Khó, Nâng cao kèm 5 bộ test mỗi bài.</li>
+            <li>Tự động chấm điểm bằng trình thông dịch tập con Java an toàn (không dùng <code>eval()</code>) và sẵn sàng kết nối Backend JDK Compiler.</li>
+            <li>Lưu trữ toàn bộ dữ liệu tài khoản, bài tập, đề kiểm tra, đề thi và lịch sử chấm điểm bền vững bằng <code>LocalStorage</code>.</li>
+          </ul>
+        </div>
+        <div class="card-static">
+          <h2 style="color:var(--navy); margin-bottom:12px;">⚙️ Kiến trúc kỹ thuật minh bạch</h2>
+          <p class="text-muted mb-2">
+            Website hoạt động hoàn toàn bằng <strong>HTML5, CSS3, JavaScript thuần và LocalStorage</strong>, chạy mượt trên VS Code Live Server mà không cần cài đặt cơ sở dữ liệu ngoài.
+          </p>
+          <div class="alert alert-info">
+            <strong>Về cơ chế chấm điểm tự động:</strong> Hệ thống sử dụng bộ phân tích cú pháp & thực thi tập con Java bằng JavaScript thuần (<code>SafeJavaSubsetRunner</code>) cho các bài toán thuật toán, vòng lặp, mảng, chuỗi, phương thức đệ quy. Với các API yêu cầu JDK thật như <em>JDBC, Thread, File I/O</em>, hệ thống thông báo minh bạch và tích hợp sẵn lớp <code>JavaCompilerAdapter</code> để kết nối Judge0 hoặc Spring Boot Backend trong tương lai.
+          </div>
+          <div class="flex gap-sm mt-2" style="flex-wrap:wrap;">
+            <a href="ly-thuyet.html" class="btn btn-primary btn-sm">📘 Xem 8 chương học</a>
+            <a href="login.html" class="btn btn-accent btn-sm">🔐 Đăng nhập hệ thống</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-static">
+        <h2 style="color:var(--navy); margin-bottom:16px;">👥 Phân quyền sử dụng trong hệ thống</h2>
+        <div class="grid-2">
+          <div style="background:var(--blue-soft); padding:20px; border-radius:12px; border:1px solid #BFDBFE;">
+            <h3 style="color:var(--navy); margin-bottom:10px;">👩‍🏫 Quyền Giáo viên (teacher / 123456)</h3>
+            <ul class="lesson-bullets">
+              <li>Thêm, sửa, xóa, tìm kiếm bài tập và phân loại theo 4 mức độ.</li>
+              <li>Thiết lập tối đa 5 bộ test (Input, Expected Output, Điểm) cho mỗi bài.</li>
+              <li>Tạo và giao Đề kiểm tra, tạo Đề thi (2–3 bài) kèm thời gian làm bài.</li>
+              <li>Xem danh sách sinh viên, bảng điểm, lọc kết quả và xem chi tiết bài làm.</li>
+            </ul>
+          </div>
+          <div style="background:var(--orange-soft); padding:20px; border-radius:12px; border:1px solid #FED7AA;">
+            <h3 style="color:var(--navy); margin-bottom:10px;">🎓 Quyền Sinh viên (student / 123456)</h3>
+            <ul class="lesson-bullets">
+              <li>Học 8 chương lý thuyết, xem ví dụ minh họa và đánh dấu hoàn thành bài học.</li>
+              <li>Luyện tập tự do theo mức độ, xem lời giải tham khảo và chạy thử code.</li>
+              <li>Nhập Họ tên, MSSV để tham gia Kiểm tra hoặc Thi trực tuyến có đồng hồ đếm ngược.</li>
+              <li>Xem điểm tự động ngay sau khi nộp và theo dõi lịch sử kết quả cá nhân.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 JAVA LEARNING HUB – Học Java – Luyện tư duy – Chinh phục lập trình.</span>
+        <span><a href="index.html">Trang chủ</a> • <a href="trangchu.html">Trang cá nhân</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

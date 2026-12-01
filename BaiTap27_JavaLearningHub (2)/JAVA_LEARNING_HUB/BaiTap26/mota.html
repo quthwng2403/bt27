@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mô Tả Trò Chơi | Bài Tập 23b – Reflex Arena</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">TTT</span>
+        <span class="brand-text">Reflex Arena</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Mở menu điều hướng" aria-expanded="false">☰</button>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html" class="nav-link">Trang chủ</a>
+        <a href="https://bt23-qqie.netlify.app/" target="_blank" rel="noopener noreferrer" class="nav-link">Bài tập 23</a>
+        <a href="https://bt23a-n6mr.netlify.app/" target="_blank" rel="noopener noreferrer" class="nav-link">Bài tập 23a</a>
+        <a href="game.html" class="nav-link nav-cta">Bài tập 23b – Game nâng cấp</a>
+        <a href="huongdan.html" class="nav-link">Hướng dẫn</a>
+        <a href="mota.html" class="nav-link active">Mô tả trò chơi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="glass-card guide-hero">
+      <span class="tag tag-purple">MÔ TẢ TRÒ CHƠI</span>
+      <h1>Mô Tả Chi Tiết – Game Kiểm Tra Tốc Độ Phản Xạ Chuột (TTT)</h1>
+      <p>
+        Dự án của sinh viên <strong>Nguyễn Quốc Thắng</strong> (MSSV: <strong>231A011030</strong>), xây dựng bằng
+        HTML5, CSS3 và JavaScript thuần qua 3 phiên bản nâng cấp liên tiếp.
+      </p>
+      <div class="guide-preview-wrap">
+        <img src="images/game-preview.svg" alt="Sơ đồ 3 cấp độ của trò chơi" class="guide-svg" />
+      </div>
+    </section>
+
+    <div class="guide-grid">
+      <article class="glass-card guide-card">
+        <h2>Lộ Trình Nâng Cấp Qua 3 Bài Tập</h2>
+        <ul class="guide-list">
+          <li><strong>Bài tập 23:</strong> Phiên bản gốc với khu vực chơi cố định 30s và bộ đếm điểm click chuột cơ bản.</li>
+          <li><strong>Bài tập 23a (Nâng cấp 1):</strong> Thêm tùy chỉnh thời gian chơi (10s, 30s, 60s hoặc nhập số giây), nút Đổi màu nền và nút xem thông tin Người chơi.</li>
+          <li><strong>Bài tập 23b (Nâng cấp 2):</strong> Mở rộng thành hệ thống 3 cấp độ Easy / Medium / Hard tự động tăng cấp khi đạt &gt; 2/3 điểm tối đa và lưu bảng xếp hạng TOP 5 bằng <code>LocalStorage</code>.</li>
+        </ul>
+      </article>
+
+      <article class="glass-card guide-card">
+        <h2>Thông Số 3 Cấp Độ (Bài Tập 23b)</h2>
+        <div class="table-wrap">
+          <table class="ranking-table">
+            <thead>
+              <tr>
+                <th>Level</th>
+                <th>Kích thước</th>
+                <th>Nhịp xuất hiện</th>
+                <th>Thời gian tồn tại</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>LEVEL 1 – EASY</strong></td>
+                <td>84px (Lớn)</td>
+                <td>1150ms (Chậm)</td>
+                <td>1500ms (~1.5s)</td>
+              </tr>
+              <tr>
+                <td><strong>LEVEL 2 – MEDIUM</strong></td>
+                <td>64px (Vừa)</td>
+                <td>800ms (Trung bình)</td>
+                <td>1000ms (~1.0s)</td>
+              </tr>
+              <tr>
+                <td><strong>LEVEL 3 – HARD</strong></td>
+                <td>46px (Nhỏ)</td>
+                <td>500ms (Nhanh)</td>
+                <td>600ms (~0.6s)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Reflex Arena – Bài Tập 23b (Nâng cấp 2)</strong>
+        <p>Sinh viên: Nguyễn Quốc Thắng • MSSV: 231A011030</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Trang chủ</a>
+        <a href="https://bt23-qqie.netlify.app/" target="_blank" rel="noopener noreferrer">Bài tập 23</a>
+        <a href="https://bt23a-n6mr.netlify.app/" target="_blank" rel="noopener noreferrer">Bài tập 23a</a>
+        <a href="game.html">Bài tập 23b</a>
+        <a href="huongdan.html">Hướng dẫn</a>
+        <a href="mota.html">Mô tả trò chơi</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

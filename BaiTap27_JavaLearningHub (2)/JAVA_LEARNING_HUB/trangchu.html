@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trang chủ cá nhân – Portfolio Bài tập Web</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <!-- NAVIGATION MENU -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="trangchu.html" class="brand">
+        <img src="assets/images/logo.png" alt="Logo" />
+        <span>PORTFOLIO <span class="accent">SINH VIÊN</span></span>
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="trangchu.html" class="nav-link active">Trang cá nhân</a>
+        <a href="baitap25.html" class="nav-link">Bài tập 25</a>
+        <a href="BaiTap26/index.html" class="nav-link">Bài tập 26</a>
+        <a href="index.html" class="nav-link">Bài tập 27 (Java Hub)</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-accent btn-sm">Mở Java Learning Hub →</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Mở menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- PERSONAL PROFILE HERO -->
+    <section class="profile-hero">
+      <div class="container">
+        <div class="profile-card">
+          <div>
+            <!-- Thay tệp assets/images/avatar.jpg bằng ảnh cá nhân của bạn (giữ nguyên tên avatar.jpg) -->
+            <img src="assets/images/avatar.jpg" alt="Ảnh đại diện sinh viên" class="profile-avatar" />
+          </div>
+          <div>
+            <span class="hero-badge">🎓 Hồ sơ Sinh viên – Bài thi Cuối kỳ Thiết kế Web</span>
+            <h1 style="font-size:clamp(1.7rem, 3vw, 2.4rem); font-weight:800; margin-bottom:8px;">
+              Nguyễn Quốc Thắng
+            </h1>
+            <div class="info-pills">
+              <span class="info-pill"><strong>Họ và tên:</strong> Nguyễn Quốc Thắng</span>
+              <span class="info-pill"><strong>MSSV:</strong> 231A011030</span>
+              <span class="info-pill"><strong>Lớp:</strong> 261INT440707</span>
+            </div>
+            <p style="color:rgba(255,255,255,0.88); max-width:680px; margin-bottom:20px;">
+              Xin chào! Đây là trang chủ cá nhân tổng hợp các dự án thực hành môn Lập trình & Thiết kế Web của tôi. Mục tiêu của tôi là xây dựng các giao diện web hiện đại, trực quan, chuẩn responsive và ứng dụng JavaScript giải quyết các bài toán thực tế.
+            </p>
+            <div class="flex gap-sm" style="flex-wrap:wrap;">
+              <a href="#danh-sach-bai-tap" class="btn btn-accent">📂 Xem danh sách bài tập</a>
+              <a href="index.html" class="btn btn-outline-white">☕ Vào Bài tập 27 – JAVA LEARNING HUB</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 LINKED PROJECTS SECTION -->
+    <section class="section" id="danh-sach-bai-tap">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Sản phẩm thực hành</span>
+          <h2>Danh mục Bài tập Web đã hoàn thiện</h2>
+          <p>Nhấn vào từng thẻ bên dưới để trải nghiệm trực tiếp Bài tập 25, Bài tập 26 và dự án trọng tâm Bài tập 27.</p>
+        </div>
+
+        <div class="grid-3">
+          <!-- Bài tập 25 -->
+          <div class="card project-link-card">
+            <div class="flex-between mb-2">
+              <span class="badge badge-medium">Bài tập 25</span>
+              <span style="font-size:1.4rem;">🎨</span>
+            </div>
+            <h3 style="color:var(--navy); margin-bottom:8px;">Bài tập 25 – Web Template</h3>
+            <p class="text-muted" style="flex:1; margin-bottom:18px;">
+              Mẫu giao diện Website chuẩn Responsive kèm minh chứng kết quả trắc nghiệm Chương 3 CSS (46/50 – 9.20/10) và Chương 4 JavaScript (50/50 – 10.00/10).
+            </p>
+            <a href="baitap25.html" class="btn btn-primary" style="width:100%;">Mở Bài tập 25 →</a>
+          </div>
+
+          <!-- Bài tập 26 -->
+          <div class="card project-link-card">
+            <div class="flex-between mb-2">
+              <span class="badge badge-hard">Bài tập 26</span>
+              <span style="font-size:1.4rem;">⚡</span>
+            </div>
+            <h3 style="color:var(--navy); margin-bottom:8px;">Bài tập 26 – Game kiểm tra tốc độ phản xạ</h3>
+            <p class="text-muted" style="flex:1; margin-bottom:18px;">
+              Trò chơi tương tác đo thời gian phản xạ (ms) bằng JavaScript thuần, lưu kỷ lục tốt nhất vào LocalStorage và đánh giá cấp độ phản xạ tức thì.
+            </p>
+            <a href="BaiTap26/index.html" class="btn btn-navy" style="width:100%;">Chơi Bài tập 26 →</a>
+          </div>
+
+          <!-- Bài tập 27 -->
+          <div class="card project-link-card featured">
+            <div class="flex-between mb-2">
+              <span class="badge badge-success">Bài tập 27 • Trọng tâm</span>
+              <span style="font-size:1.4rem;">☕</span>
+            </div>
+            <h3 style="color:var(--navy); margin-bottom:8px;">Bài tập 27 – Website hỗ trợ dạy học môn Lập trình Java</h3>
+            <p class="text-muted" style="flex:1; margin-bottom:18px;">
+              Hệ thống <strong>JAVA LEARNING HUB</strong> hoàn chỉnh gồm 8 chương lý thuyết, ngân hàng bài tập 4 mức độ, phân quyền Giáo viên/Sinh viên, tạo đề kiểm tra/thi và chấm điểm bộ test tự động.
+            </p>
+            <a href="index.html" class="btn btn-accent" style="width:100%;">Mở JAVA LEARNING HUB →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 Trang chủ cá nhân – Nguyễn Quốc Thắng (231A011030)</span>
+        <span>
+          <a href="baitap25.html">Bài tập 25</a> •
+          <a href="BaiTap26/index.html">Bài tập 26</a> •
+          <a href="index.html">Bài tập 27</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

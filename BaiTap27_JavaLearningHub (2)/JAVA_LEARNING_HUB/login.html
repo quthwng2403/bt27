@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập – JAVA LEARNING HUB</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.png" alt="Logo" />
+        <span>JAVA <span class="accent">LEARNING HUB</span></span>
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Trang chủ</a>
+        <a href="gioithieu.html" class="nav-link">Giới thiệu</a>
+        <a href="ly-thuyet.html" class="nav-link">Chương học</a>
+        <a href="bai-tap.html" class="nav-link">Luyện tập</a>
+        <a href="kiem-tra.html" class="nav-link">Kiểm tra</a>
+        <a href="thi.html" class="nav-link">Thi</a>
+        <a href="trangchu.html" class="nav-link">Cá nhân</a>
+      </nav>
+      <div class="nav-actions">
+        <div id="navAuthArea"></div>
+        <button type="button" class="nav-toggle" id="navToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <div class="text-center mb-2">
+        <img src="assets/images/logo.png" alt="Logo" style="width:62px; height:62px; margin:0 auto 12px; border-radius:14px;" />
+        <h1 style="color:var(--navy); font-size:1.55rem;">Đăng nhập hệ thống</h1>
+        <p class="text-muted" style="font-size:0.9rem;">Chọn vai trò Giáo viên hoặc Sinh viên để tiếp tục</p>
+      </div>
+
+      <div id="authNotice" class="alert alert-warning hidden"></div>
+
+      <div class="flex gap-sm mb-2">
+        <button type="button" class="btn btn-primary btn-sm" style="flex:1;" id="tabLogin">Đăng nhập</button>
+        <button type="button" class="btn btn-ghost btn-sm" style="flex:1;" id="tabRegister">Đăng ký Sinh viên</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label" for="loginUsername">Tên đăng nhập</label>
+          <input type="text" id="loginUsername" class="form-control" placeholder="Nhập teacher hoặc student" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">Mật khẩu</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="Nhập mật khẩu (123456)" required />
+        </div>
+        <button type="submit" class="btn btn-accent" style="width:100%;">🔐 Đăng nhập ngay</button>
+
+        <div class="mt-3" style="border-top:1px solid var(--border); padding-top:16px;">
+          <p class="text-muted text-center mb-1" style="font-size:0.84rem;">Tài khoản mẫu kiểm thử nhanh:</p>
+          <div class="flex gap-sm">
+            <button type="button" class="btn btn-outline btn-sm" style="flex:1;" id="btnFillTeacher">👩‍🏫 Giáo viên (teacher)</button>
+            <button type="button" class="btn btn-ghost btn-sm" style="flex:1;" id="btnFillStudent">🎓 Sinh viên (student)</button>
+          </div>
+          <p class="text-muted text-center mt-1" style="font-size:0.8rem;">Mật khẩu mặc định: <strong>123456</strong></p>
+        </div>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="registerForm" class="hidden">
+        <div class="form-group">
+          <label class="form-label" for="regFullName">Họ và tên sinh viên</label>
+          <input type="text" id="regFullName" class="form-control" placeholder="Ví dụ: Nguyễn Văn An" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regStudentId">Mã số sinh viên (MSSV)</label>
+          <input type="text" id="regStudentId" class="form-control" placeholder="Ví dụ: SV2024099" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regUsername">Tên đăng nhập</label>
+          <input type="text" id="regUsername" class="form-control" placeholder="Ví dụ: an.nguyen" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regPassword">Mật khẩu (tối thiểu 6 ký tự)</label>
+          <input type="password" id="regPassword" class="form-control" placeholder="Nhập mật khẩu" minlength="6" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">✨ Tạo tài khoản Sinh viên</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 JAVA LEARNING HUB</span>
+        <span>Tài khoản mẫu: teacher / 123456 • student / 123456</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const notice = document.getElementById("authNotice");
+      const req = JLHMain.getQueryParam("required");
+      const redirect = JLHMain.getQueryParam("redirect");
+
+      if (req === "teacher") {
+        notice.textContent = "Trang quản trị yêu cầu đăng nhập bằng tài khoản Giáo viên (teacher / 123456).";
+        notice.classList.remove("hidden");
+      }
+
+      const loginForm = document.getElementById("loginForm");
+      const regForm = document.getElementById("registerForm");
+      const tabLogin = document.getElementById("tabLogin");
+      const tabReg = document.getElementById("tabRegister");
+
+      tabLogin.addEventListener("click", () => {
+        loginForm.classList.remove("hidden");
+        regForm.classList.add("hidden");
+        tabLogin.className = "btn btn-primary btn-sm";
+        tabReg.className = "btn btn-ghost btn-sm";
+      });
+
+      tabReg.addEventListener("click", () => {
+        regForm.classList.remove("hidden");
+        loginForm.classList.add("hidden");
+        tabReg.className = "btn btn-primary btn-sm";
+        tabLogin.className = "btn btn-ghost btn-sm";
+      });
+
+      document.getElementById("btnFillTeacher").addEventListener("click", () => {
+        document.getElementById("loginUsername").value = "teacher";
+        document.getElementById("loginPassword").value = "123456";
+      });
+
+      document.getElementById("btnFillStudent").addEventListener("click", () => {
+        document.getElementById("loginUsername").value = "student";
+        document.getElementById("loginPassword").value = "123456";
+      });
+
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const u = document.getElementById("loginUsername").value;
+        const p = document.getElementById("loginPassword").value;
+        const res = JLHAuth.login(u, p);
+        if (!res.ok) {
+          notice.className = "alert alert-danger";
+          notice.textContent = res.message;
+          notice.classList.remove("hidden");
+          return;
+        }
+        JLHMain.showToast("Đăng nhập thành công!", "success");
+        setTimeout(() => {
+          if (redirect) {
+            window.location.href = redirect;
+          } else if (res.user.role === "teacher") {
+            window.location.href = "quan-ly-bai-tap.html";
+          } else {
+            window.location.href = "kiem-tra.html";
+          }
+        }, 400);
+      });
+
+      regForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const res = JLHAuth.registerStudent({
+          fullName: document.getElementById("regFullName").value,
+          studentId: document.getElementById("regStudentId").value,
+          username: document.getElementById("regUsername").value,
+          password: document.getElementById("regPassword").value
+        });
+        if (!res.ok) {
+          notice.className = "alert alert-danger";
+          notice.textContent = res.message;
+          notice.classList.remove("hidden");
+          return;
+        }
+        JLHAuth.login(res.user.username, res.user.password);
+        JLHMain.showToast("Đăng ký thành công! Đang chuyển hướng...", "success");
+        setTimeout(() => { window.location.href = "kiem-tra.html"; }, 500);
+      });
+    });
+  </script>
+</body>
+</html>

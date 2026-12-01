@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hướng Dẫn | Bài Tập 23b – Reflex Arena</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">TTT</span>
+        <span class="brand-text">Reflex Arena</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Mở menu điều hướng" aria-expanded="false">☰</button>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html" class="nav-link">Trang chủ</a>
+        <a href="https://bt23-qqie.netlify.app/" target="_blank" rel="noopener noreferrer" class="nav-link">Bài tập 23</a>
+        <a href="https://bt23a-n6mr.netlify.app/" target="_blank" rel="noopener noreferrer" class="nav-link">Bài tập 23a</a>
+        <a href="game.html" class="nav-link nav-cta">Bài tập 23b – Game nâng cấp</a>
+        <a href="huongdan.html" class="nav-link active">Hướng dẫn</a>
+        <a href="mota.html" class="nav-link">Mô tả trò chơi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="glass-card guide-hero">
+      <span class="tag tag-blue">HƯỚNG DẪN CHƠI</span>
+      <h1>Hướng Dẫn Game Kiểm Tra Tốc Độ Phản Xạ Chuột (TTT)</h1>
+      <p>
+        Hướng dẫn chi tiết cách thao tác, tính điểm, thăng cấp qua 3 Level và quản lý bảng xếp hạng TOP 5.
+      </p>
+      <div class="guide-preview-wrap">
+        <img src="images/game-preview.svg" alt="Hình minh họa 3 cấp độ của trò chơi" class="guide-svg" />
+      </div>
+    </section>
+
+    <div class="guide-grid">
+      <article class="glass-card guide-card">
+        <h2>1. Giới thiệu &amp; Mục đích</h2>
+        <p>
+          Trò chơi rèn luyện khả năng tập trung, quan sát và click chuột nhanh chính xác vào mục tiêu xuất hiện
+          ngẫu nhiên trong khu vực thi đấu trước khi hết giờ và trước khi mục tiêu biến mất.
+        </p>
+      </article>
+
+      <article class="glass-card guide-card">
+        <h2>2. Cách bắt đầu &amp; Tùy chỉnh thời gian</h2>
+        <ol class="guide-list">
+          <li>Mở trang <strong>Bài tập 23b – Game nâng cấp</strong>.</li>
+          <li>Chọn nhanh <strong>15s, 30s, 45s, 60s</strong> hoặc nhập số giây tùy chỉnh (5–300s).</li>
+          <li>Nhấn <strong>Đổi màu nền</strong> nếu muốn đổi bảng màu nền khu vực chơi, hoặc <strong>Người chơi</strong> để xem/sửa thông tin.</li>
+          <li>Nhấn <strong>Bắt đầu</strong> để bắt đầu đếm ngược và sinh mục tiêu.</li>
+        </ol>
+      </article>
+
+      <article class="glass-card guide-card">
+        <h2>3. Cách click mục tiêu &amp; Tính điểm</h2>
+        <ul class="guide-list">
+          <li>Click trực tiếp vào mục tiêu tròn khi nó đang hiển thị trong vùng chơi để ghi <strong>+10 điểm</strong>.</li>
+          <li>Click trượt hoặc để mục tiêu hết thời gian tồn tại sẽ không cộng điểm.</li>
+          <li>Có thể bật/tắt âm thanh phản hồi bằng nút <strong>Âm thanh</strong> ở thanh trên của game.</li>
+        </ul>
+      </article>
+
+      <article class="glass-card guide-card">
+        <h2>4. 3 Cấp độ &amp; Quy tắc chuyển Level</h2>
+        <ul class="guide-list">
+          <li><strong>Level 1 – Easy:</strong> Mục tiêu lớn (84px), xuất hiện chậm (1150ms), tồn tại 1500ms.</li>
+          <li><strong>Level 2 – Medium:</strong> Mục tiêu vừa (64px), xuất hiện trung bình (800ms), tồn tại 1000ms.</li>
+          <li><strong>Level 3 – Hard:</strong> Mục tiêu nhỏ (46px), xuất hiện nhanh (500ms), tồn tại 600ms.</li>
+          <li><strong>Chuyển cấp:</strong> Bắt đầu từ Level 1. Khi đạt <strong>hơn 2/3 điểm tối đa</strong> của level hiện tại, hệ thống tự chuyển sang level kế tiếp và cập nhật ngay kích thước + tốc độ. Không bỏ qua level; Level 3 là cấp cao nhất.</li>
+        </ul>
+      </article>
+
+      <article class="glass-card guide-card">
+        <h2>5. Bảng xếp hạng TOP 5 &amp; Chơi lại</h2>
+        <ul class="guide-list">
+          <li>Khi hết giờ, vùng chơi khóa mọi thao tác, hiển thị tổng điểm và Level cao nhất đạt được.</li>
+          <li>Thành tích tự động cập nhật vào <strong>TOP 5</strong> (lưu bằng <code>LocalStorage</code>, giữ lại sau khi reload trang, hiển thị Hạng, Tên người chơi, MSSV, Tổng điểm, Level, Thời gian).</li>
+          <li>Nhấn <strong>Chơi lại</strong> để chơi ván mới hoặc <strong>Về trang chủ</strong> để quay lại <code>index.html</code>.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Reflex Arena – Bài Tập 23b (Nâng cấp 2)</strong>
+        <p>Sinh viên: Nguyễn Quốc Thắng • MSSV: 231A011030</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Trang chủ</a>
+        <a href="https://bt23-qqie.netlify.app/" target="_blank" rel="noopener noreferrer">Bài tập 23</a>
+        <a href="https://bt23a-n6mr.netlify.app/" target="_blank" rel="noopener noreferrer">Bài tập 23a</a>
+        <a href="game.html">Bài tập 23b</a>
+        <a href="huongdan.html">Hướng dẫn</a>
+        <a href="mota.html">Mô tả trò chơi</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

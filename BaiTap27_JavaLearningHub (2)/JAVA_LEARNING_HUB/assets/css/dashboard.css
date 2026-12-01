@@ -1,0 +1,442 @@
+/* =========================================================
+   JAVA LEARNING HUB - Dashboard, Theory & Workspace Styles
+   ========================================================= */
+
+/* Two-column Theory & Dashboard Layout */
+.workspace-layout {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 24px;
+  align-items: start;
+  padding: 32px 0 56px;
+}
+
+.sidebar-panel {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  position: sticky;
+  top: 88px;
+}
+
+.sidebar-header {
+  background: var(--navy);
+  color: var(--white);
+  padding: 16px 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sidebar-list {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  width: 100%;
+  transition: var(--transition);
+  color: var(--text);
+}
+
+.sidebar-item:hover {
+  background: var(--bg);
+}
+
+.sidebar-item.active {
+  background: var(--blue-soft);
+  border-color: rgba(37, 99, 235, 0.35);
+  color: var(--blue-dark);
+  font-weight: 700;
+}
+
+.sidebar-item .done-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+  background: #E2E8F0;
+  color: #64748B;
+}
+
+.sidebar-item.completed .done-dot {
+  background: var(--green);
+  color: var(--white);
+}
+
+/* Progress Bar */
+.progress-wrap {
+  background: #E2E8F0;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--orange));
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+/* Theory Content Blocks */
+.lesson-section {
+  margin-bottom: 26px;
+}
+
+.lesson-section h3 {
+  color: var(--navy);
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lesson-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 6px;
+}
+
+.lesson-bullets li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--text);
+}
+
+.lesson-bullets li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.explain-box {
+  background: var(--blue-soft);
+  border: 1px solid #BFDBFE;
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  margin-top: 12px;
+}
+
+.solution-box {
+  margin-top: 12px;
+  border: 1px dashed var(--blue);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  background: #F8FAFC;
+}
+
+/* Filter Bar */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  background: var(--white);
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-tab {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-tab:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.filter-tab.active {
+  background: var(--blue);
+  color: var(--white);
+  border-color: var(--blue);
+}
+
+/* ================= CODING WORKSPACE (lam-bai.html) ================= */
+.coding-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.timer-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(249, 115, 22, 0.16);
+  border: 1.5px solid var(--orange);
+  color: #FED7AA;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.timer-box.urgent {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: var(--red);
+  color: #FECACA;
+  animation: pulseTimer 1s infinite;
+}
+
+@keyframes pulseTimer {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+.io-example-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.io-box {
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+
+.io-box h5 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 6px;
+}
+
+.io-box pre {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Grading Result Panel */
+.score-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
+  margin-bottom: 18px;
+  color: var(--white);
+}
+
+.score-banner.pass {
+  background: linear-gradient(135deg, #065F46, #10B981);
+}
+
+.score-banner.fail {
+  background: linear-gradient(135deg, #991B1B, #EF4444);
+}
+
+.score-big {
+  font-size: 2.3rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.testcase-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.testcase-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  background: var(--white);
+}
+
+.testcase-item.pass {
+  border-left: 4px solid var(--green);
+  background: #F0FDF4;
+}
+
+.testcase-item.fail {
+  border-left: 4px solid var(--red);
+  background: #FEF2F2;
+}
+
+.testcase-io {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.testcase-io > div {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+
+/* Teacher Navigation Strip */
+.teacher-nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+
+.teacher-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.teacher-nav-links a {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--navy);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.teacher-nav-links a.active,
+.teacher-nav-links a:hover {
+  background: var(--blue);
+  color: var(--white);
+  border-color: var(--blue);
+}
+
+/* Testcase Builder Row */
+.tc-builder-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 100px 42px;
+  gap: 10px;
+  align-items: start;
+  margin-bottom: 10px;
+  padding: 12px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+/* Auth Card */
+.auth-wrapper {
+  min-height: calc(100vh - 200px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.auth-card {
+  max-width: 460px;
+  width: 100%;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+
+/* Personal Homepage (trangchu.html) */
+.profile-hero {
+  background: linear-gradient(135deg, var(--navy) 0%, #1D3566 55%, var(--blue) 100%);
+  color: var(--white);
+  padding: 64px 0;
+}
+
+.profile-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.profile-avatar {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid var(--orange);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  margin: 0 auto;
+}
+
+.info-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+
+.info-pill {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+}
+
+.project-link-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-top: 4px solid var(--blue);
+}
+
+.project-link-card.featured {
+  border-top-color: var(--orange);
+  box-shadow: var(--shadow-md);
+}

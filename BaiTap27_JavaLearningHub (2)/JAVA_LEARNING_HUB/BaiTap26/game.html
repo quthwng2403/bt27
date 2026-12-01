@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài Tập 23b – Game Kiểm Tra Tốc Độ Phản Xạ Chuột (TTT)</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">TTT</span>
+        <span class="brand-text">Reflex Arena</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Mở menu điều hướng" aria-expanded="false">☰</button>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html" class="nav-link">Trang chủ</a>
+        <a href="https://bt23-qqie.netlify.app/" target="_blank" rel="noopener noreferrer" class="nav-link">Bài tập 23</a>
+        <a href="https://bt23a-n6mr.netlify.app/" target="_blank" rel="noopener noreferrer" class="nav-link">Bài tập 23a</a>
+        <a href="game.html" class="nav-link nav-cta active">Bài tập 23b – Game nâng cấp</a>
+        <a href="huongdan.html" class="nav-link">Hướng dẫn</a>
+        <a href="mota.html" class="nav-link">Mô tả trò chơi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="game-layout">
+      <div class="glass-card game-panel">
+        <div class="game-top-bar">
+          <div>
+            <span class="tag tag-glow">BÀI TẬP 23B • NÂNG CẤP 2</span>
+            <h1 class="game-title">Game Kiểm Tra Tốc Độ Phản Xạ Chuột (TTT)</h1>
+          </div>
+
+          <div class="utility-btns">
+            <button type="button" class="btn btn-secondary btn-sm" id="changeBgBtn">Đổi màu nền</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="playerInfoBtn">Người chơi</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="soundToggleBtn" aria-pressed="true">
+              Âm thanh: Bật
+            </button>
+          </div>
+        </div>
+
+        <div class="hud-grid">
+          <div class="hud-card score-hud">
+            <span class="hud-label">Điểm số</span>
+            <strong class="hud-value score-big" id="scoreDisplay">0</strong>
+          </div>
+
+          <div class="hud-card timer-hud">
+            <span class="hud-label">Thời gian còn lại</span>
+            <strong class="hud-value timer-big" id="timerDisplay">30s</strong>
+          </div>
+
+          <div class="hud-card level-hud level-1" id="levelHudCard">
+            <span class="hud-label">Cấp độ hiện tại</span>
+            <strong class="hud-value level-badge" id="levelDisplay">LEVEL 1 – EASY</strong>
+          </div>
+        </div>
+
+        <div class="config-bar" id="configBar">
+          <div class="preset-group">
+            <span class="config-label">Thời gian chơi:</span>
+            <div class="preset-buttons">
+              <button type="button" class="preset-btn" data-seconds="15">15s</button>
+              <button type="button" class="preset-btn active" data-seconds="30">30s</button>
+              <button type="button" class="preset-btn" data-seconds="45">45s</button>
+              <button type="button" class="preset-btn" data-seconds="60">60s</button>
+            </div>
+          </div>
+
+          <div class="custom-time-group">
+            <label for="customSecondsInput" class="config-label">Tùy chỉnh (giây):</label>
+            <input
+              type="number"
+              id="customSecondsInput"
+              class="time-input"
+              min="5"
+              max="300"
+              value="30"
+            />
+          </div>
+
+          <button type="button" class="btn btn-primary" id="startGameBtn">Bắt đầu</button>
+        </div>
+
+        <div class="level-banner hidden" id="levelBanner" role="status" aria-live="polite"></div>
+
+        <div class="arena-stage theme-midnight locked" id="arenaStage" aria-label="Khu vực chơi">
+          <div class="arena-overlay" id="arenaOverlay">
+            <h2 id="overlayTitle">Sẵn sàng kiểm tra phản xạ?</h2>
+            <p id="overlayText">
+              Chọn thời gian (15s, 30s, 45s, 60s hoặc nhập số giây tùy chỉnh) và nhấn <strong>Bắt đầu</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="game-over-card hidden" id="gameOverCard">
+          <h2>Hết giờ! Trò chơi kết thúc</h2>
+          <p class="game-over-sub">Thao tác trong khu vực chơi đã được khóa.</p>
+
+          <div class="summary-grid">
+            <div class="summary-item">
+              <span>Tổng điểm đạt được</span>
+              <strong id="finalScoreText">0</strong>
+            </div>
+            <div class="summary-item">
+              <span>Level cao nhất đạt được</span>
+              <strong id="maxLevelText">LEVEL 1 – EASY</strong>
+            </div>
+            <div class="summary-item">
+              <span>Thời gian lượt chơi</span>
+              <strong id="playedDurationText">30s</strong>
+            </div>
+          </div>
+
+          <div class="game-over-actions">
+            <button type="button" class="btn btn-primary" id="playAgainBtn">Chơi lại</button>
+            <a href="index.html" class="btn btn-secondary">Về trang chủ</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="glass-card ranking-panel">
+        <div class="ranking-header">
+          <div>
+            <span class="tag tag-purple">LOCALSTORAGE</span>
+            <h2>Bảng Xếp Hạng TOP 5</h2>
+          </div>
+          <button type="button" class="btn btn-ghost btn-xs" id="clearRankingBtn">Xóa TOP 5</button>
+        </div>
+
+        <p class="ranking-note">
+          Lưu 5 kết quả điểm cao nhất tự động sau khi kết thúc ván chơi và giữ nguyên khi tải lại trang.
+        </p>
+
+        <div class="table-wrap">
+          <table class="ranking-table">
+            <thead>
+              <tr>
+                <th>Hạng</th>
+                <th>Người chơi</th>
+                <th>MSSV</th>
+                <th>Điểm</th>
+                <th>Level</th>
+                <th>Thời gian</th>
+              </tr>
+            </thead>
+            <tbody id="rankingTableBody">
+              <tr>
+                <td colspan="6" class="empty-row">Chưa có thành tích nào. Hãy bắt đầu chơi!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="playerModal" role="dialog" aria-modal="true" aria-labelledby="playerModalTitle">
+    <div class="modal-card glass-card">
+      <div class="modal-head">
+        <h2 id="playerModalTitle">Thông Tin Người Chơi</h2>
+        <button type="button" class="modal-close" id="closePlayerModalBtn" aria-label="Đóng">✕</button>
+      </div>
+
+      <div class="player-detail-box">
+        <p><strong>Họ tên:</strong> <span id="modalPlayerName">Nguyễn Quốc Thắng</span></p>
+        <p><strong>Mã sinh viên:</strong> <span id="modalPlayerMssv">231A011030</span></p>
+      </div>
+
+      <form id="playerEditForm" class="player-form">
+        <label for="inputPlayerName">Tên người chơi lưu vào TOP 5:</label>
+        <input type="text" id="inputPlayerName" class="form-input" maxlength="40" placeholder="Nguyễn Quốc Thắng" />
+
+        <label for="inputPlayerMssv">Mã sinh viên lưu vào TOP 5:</label>
+        <input type="text" id="inputPlayerMssv" class="form-input" maxlength="20" placeholder="231A011030" />
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary btn-sm">Lưu thông tin</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="okPlayerModalBtn">Đóng</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Reflex Arena – Bài Tập 23b (Nâng cấp 2)</strong>
+        <p>Sinh viên: Nguyễn Quốc Thắng • MSSV: 231A011030</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Trang chủ</a>
+        <a href="https://bt23-qqie.netlify.app/" target="_blank" rel="noopener noreferrer">Bài tập 23</a>
+        <a href="https://bt23a-n6mr.netlify.app/" target="_blank" rel="noopener noreferrer">Bài tập 23a</a>
+        <a href="game.html">Bài tập 23b</a>
+        <a href="huongdan.html">Hướng dẫn</a>
+        <a href="mota.html">Mô tả trò chơi</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/ranking.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

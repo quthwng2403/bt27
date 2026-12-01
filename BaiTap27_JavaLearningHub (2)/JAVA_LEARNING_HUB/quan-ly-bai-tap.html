@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý Bài tập (Giáo viên) – JAVA LEARNING HUB</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.png" alt="Logo" />
+        <span>JAVA <span class="accent">LEARNING HUB</span></span>
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Trang chủ</a>
+        <a href="ly-thuyet.html" class="nav-link">Chương học</a>
+        <a href="bai-tap.html" class="nav-link">Luyện tập</a>
+        <a href="kiem-tra.html" class="nav-link">Kiểm tra</a>
+        <a href="thi.html" class="nav-link">Thi</a>
+      </nav>
+      <div class="nav-actions">
+        <div id="navAuthArea"></div>
+        <button type="button" class="nav-toggle" id="navToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="teacher-nav">
+    <div class="container teacher-nav-links">
+      <a href="quan-ly-bai-tap.html" class="active">📚 Quản lý Bài tập & Bộ test</a>
+      <a href="quan-ly-de-thi.html">📝 Tạo Đề kiểm tra & Đề thi</a>
+      <a href="quan-ly-ket-qua.html">📊 Quản lý Kết quả Sinh viên</a>
+    </div>
+  </div>
+
+  <section class="page-banner" style="padding:32px 0;">
+    <div class="container">
+      <h1>Quản lý Bài tập & Bộ test (Giáo viên)</h1>
+      <p>Thêm, chỉnh sửa, xóa, tìm kiếm bài tập theo 4 mức độ và thiết lập tối đa 5 bộ test (Input, Expected Output, Điểm) lưu vào LocalStorage.</p>
+    </div>
+  </section>
+
+  <main class="section" style="padding-top:32px;">
+    <div class="container">
+      <!-- FORM ADD / EDIT EXERCISE -->
+      <div class="card-static mb-3">
+        <div class="flex-between mb-2">
+          <h2 id="exerciseFormHeading" style="color:var(--navy); font-size:1.25rem;">➕ Thêm bài tập mới</h2>
+          <button type="button" id="btnCancelExEdit" class="btn btn-ghost btn-sm hidden">Hủy chỉnh sửa</button>
+        </div>
+
+        <form id="exerciseManagerForm">
+          <input type="hidden" id="editExerciseId" />
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="exTitle">Tên bài tập *</label>
+              <input type="text" id="exTitle" class="form-control" placeholder="Ví dụ: Tính giai thừa của số nguyên N" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="exLevel">Phân loại mức độ *</label>
+              <select id="exLevel" class="form-control" required>
+                <option value="Dễ">1. Dễ</option>
+                <option value="Trung bình">2. Trung bình</option>
+                <option value="Khó">3. Khó</option>
+                <option value="Nâng cao">4. Nâng cao</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="exDescription">Mô tả đề bài *</label>
+            <textarea id="exDescription" class="form-control" rows="3" placeholder="Mô tả chi tiết yêu cầu bài toán..." required></textarea>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="exInputDesc">Mô tả dữ liệu đầu vào</label>
+              <input type="text" id="exInputDesc" class="form-control" placeholder="Ví dụ: Một số nguyên dương n (0 <= n <= 12)" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="exOutputDesc">Mô tả kết quả đầu ra mong muốn</label>
+              <input type="text" id="exOutputDesc" class="form-control" placeholder="Ví dụ: Giá trị n!" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="exSampleInput">Ví dụ Input</label>
+              <input type="text" id="exSampleInput" class="form-control" placeholder="Ví dụ: 5" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="exSampleOutput">Ví dụ Output</label>
+              <input type="text" id="exSampleOutput" class="form-control" placeholder="Ví dụ: 120" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="exSolutionCode">Lời giải Java tham khảo (Tùy chọn)</label>
+            <textarea id="exSolutionCode" class="form-control" rows="4" style="font-family:var(--font-mono); font-size:0.85rem;" placeholder="public class Main { ... }"></textarea>
+          </div>
+
+          <div class="mb-2">
+            <div class="flex-between mb-1">
+              <label class="form-label" style="margin:0;">🧪 Danh sách Bộ Test (Tối đa 5 test • Mặc định 2 điểm/test)</label>
+              <button type="button" id="btnAddTestCase" class="btn btn-outline btn-sm">+ Thêm bộ test</button>
+            </div>
+            <div id="testCaseRowsContainer"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">💾 Lưu bài tập vào LocalStorage</button>
+        </form>
+      </div>
+
+      <!-- LIST & SEARCH EXERCISES -->
+      <div class="card-static">
+        <div class="flex-between mb-2">
+          <h2 style="color:var(--navy); font-size:1.2rem;">📋 Danh sách bài tập hiện có</h2>
+          <div class="flex gap-sm" style="flex-wrap:wrap;">
+            <input type="text" id="teacherExSearch" class="form-control" style="width:240px;" placeholder="🔍 Tìm bài tập..." />
+            <select id="teacherExLevelFilter" class="form-control" style="width:160px;">
+              <option value="Tất cả">Tất cả mức độ</option>
+              <option value="Dễ">Dễ</option>
+              <option value="Trung bình">Trung bình</option>
+              <option value="Khó">Khó</option>
+              <option value="Nâng cao">Nâng cao</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Mã</th>
+                <th>Tên bài tập & Mô tả</th>
+                <th>Mức độ</th>
+                <th>Số bộ test</th>
+                <th>Tổng điểm</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="teacherExerciseTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 JAVA LEARNING HUB – Khu vực Quản trị Giáo viên</span>
+        <span><a href="quan-ly-de-thi.html">Sang Quản lý Đề thi →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/exercises.js"></script>
+</body>
+</html>

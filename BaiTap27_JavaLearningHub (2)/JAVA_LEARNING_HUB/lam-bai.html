@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cửa sổ Làm bài & Chấm điểm – JAVA LEARNING HUB</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.png" alt="Logo" />
+        <span>JAVA <span class="accent">LEARNING HUB</span></span>
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Trang chủ</a>
+        <a href="ly-thuyet.html" class="nav-link">Chương học</a>
+        <a href="bai-tap.html" class="nav-link">Luyện tập</a>
+        <a href="kiem-tra.html" class="nav-link">Kiểm tra</a>
+        <a href="thi.html" class="nav-link">Thi</a>
+        <a href="ket-qua.html" class="nav-link">Kết quả</a>
+      </nav>
+      <div class="nav-actions">
+        <div id="navAuthArea"><a href="login.html" class="btn btn-accent btn-sm">Đăng nhập</a></div>
+        <button type="button" class="nav-toggle" id="navToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner" style="padding:24px 0;">
+    <div class="container flex-between">
+      <div>
+        <div style="font-size:0.86rem; color:#BFDBFE;">
+          👤 Sinh viên: <strong id="wsStudentInfo" style="color:var(--white);">Đang tải...</strong>
+        </div>
+        <h1 style="font-size:1.45rem; margin:4px 0 0;" id="wsAssessmentInfo">Không gian làm bài Java</h1>
+      </div>
+      <div class="flex gap-sm" style="align-items:center;">
+        <div id="examTimerBox" class="timer-box hidden">⏱️ <span id="examTimerValue">00:00</span></div>
+        <button type="button" id="btnCompilerConfig" class="btn btn-outline-white btn-sm" title="Kiến trúc kết nối Java Compiler Backend">⚙️ Backend JDK</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="section" style="padding:28px 0 56px;">
+    <div class="container">
+      <!-- Exam Exercise Tabs (shown when exam has 2-3 exercises) -->
+      <div id="examExerciseTabs" class="filter-tabs mb-2 hidden"></div>
+
+      <div class="coding-grid">
+        <!-- LEFT: Problem Statement -->
+        <div class="card-static">
+          <div class="flex-between mb-1">
+            <h2 id="problemTitle" style="color:var(--navy); font-size:1.25rem;">Đang tải đề bài...</h2>
+            <span id="problemLevelBadge" class="badge badge-medium">Mức độ</span>
+          </div>
+          <p id="problemDescription" class="mt-1 mb-2"></p>
+
+          <div style="border-top:1px solid var(--border); padding-top:14px;">
+            <p class="mb-1"><strong>📥 Dữ liệu đầu vào:</strong> <span id="problemInputDesc" class="text-muted"></span></p>
+            <p class="mb-2"><strong>📤 Kết quả đầu ra:</strong> <span id="problemOutputDesc" class="text-muted"></span></p>
+          </div>
+
+          <div class="io-example-grid">
+            <div class="io-box">
+              <h5>Ví dụ Input</h5>
+              <pre id="sampleInputPre"></pre>
+            </div>
+            <div class="io-box">
+              <h5>Ví dụ Output</h5>
+              <pre id="sampleOutputPre"></pre>
+            </div>
+          </div>
+
+          <div class="alert alert-info mt-3" style="font-size:0.84rem; margin-bottom:0;">
+            <strong>Quy tắc chấm điểm:</strong> 5 bộ test × 2 điểm = <strong>10 điểm tối đa</strong>. Hệ thống chạy bộ thông dịch tập con Java an toàn bằng JavaScript (không dùng <code>eval()</code>). Với các thư viện cần JDK thật (JDBC, Thread, File), vui lòng cấu hình <em>Backend JDK</em>.
+          </div>
+        </div>
+
+        <!-- RIGHT: Code Editor & Actions -->
+        <div class="card-static">
+          <div class="flex-between mb-1">
+            <label for="codeEditor" style="font-weight:700; color:var(--navy);">💻 Khu vực nhập Source Code Java (Main.java)</label>
+            <span class="text-muted" style="font-size:0.8rem;">Hỗ trợ phím Tab</span>
+          </div>
+          <textarea id="codeEditor" class="code-textarea" spellcheck="false" placeholder="Nhập mã nguồn Java của bạn tại đây..."></textarea>
+
+          <div class="flex gap-sm mt-2" style="flex-wrap:wrap;">
+            <button type="button" id="btnRunSample" class="btn btn-primary">▶ Chạy thử</button>
+            <button type="button" id="btnSubmitCode" class="btn btn-accent">✅ Nộp bài & Chấm điểm</button>
+            <button type="button" id="btnClearCode" class="btn btn-ghost">🗑 Xóa nội dung</button>
+          </div>
+
+          <!-- Grading Result Output -->
+          <div id="gradingResultPanel" class="mt-3 hidden"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Backend Compiler Adapter Modal -->
+  <div class="modal-backdrop" id="compilerConfigModal">
+    <div class="modal-box" style="max-width:560px;">
+      <div class="modal-header">
+        <strong>⚙️ Kiến trúc tích hợp Java Compiler / Backend</strong>
+        <button type="button" class="modal-close" id="closeCompilerModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-info" style="font-size:0.86rem;">
+          Mặc định website chấm điểm trực tiếp bằng <strong>JavaScript Safe Subset Interpreter</strong> (không dùng <code>eval()</code>) cho các bài toán thuật toán, vòng lặp, mảng, chuỗi và đệ quy. Bạn có thể khai báo sẵn endpoint Judge0 hoặc Spring Boot JDK Runner bên dưới để nâng cấp biên dịch Java đầy đủ (Thread, JDBC, File I/O).
+        </div>
+        <form id="compilerConfigForm">
+          <div class="form-group">
+            <label class="form-label" for="compilerBackendUrl">Backend Compiler Endpoint URL (Tùy chọn)</label>
+            <input type="url" id="compilerBackendUrl" class="form-control" placeholder="https://api.example.com/compile/java" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="compilerApiKey">API Key (Tùy chọn)</label>
+            <input type="text" id="compilerApiKey" class="form-control" placeholder="Nhập API Key nếu cần" />
+          </div>
+          <button type="submit" class="btn btn-primary">💾 Lưu cấu hình</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 JAVA LEARNING HUB – Không gian làm bài & Chấm điểm tự động</span>
+        <span>5 Test Cases × 2 điểm = 10 điểm</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/grading.js"></script>
+  <script src="assets/js/exam.js"></script>
+</body>
+</html>

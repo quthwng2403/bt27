@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập 25 – Web Template & Kết quả Chương 3, 4</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <style>
+    .result-proof-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .result-proof-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+    .result-proof-head {
+      padding: 18px 20px;
+      background: var(--navy);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .result-proof-img-wrap {
+      background: #F1F5F9;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      cursor: zoom-in;
+    }
+    .result-proof-img-wrap img {
+      max-height: 520px;
+      width: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+    .result-proof-foot {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="trangchu.html" class="brand">
+        <img src="assets/images/logo.png" alt="Logo" />
+        <span>BÀI TẬP <span class="accent">25</span></span>
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="trangchu.html" class="nav-link">← Trang cá nhân</a>
+        <a href="baitap25.html" class="nav-link active">Bài tập 25</a>
+        <a href="BaiTap26/index.html" class="nav-link">Bài tập 26</a>
+        <a href="index.html" class="nav-link">Bài tập 27</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Mở menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" style="padding:56px 0;">
+    <div class="container text-center">
+      <span class="hero-badge">🎨 Bài tập 25 – Web Template & Minh chứng kết quả Chương 3, 4</span>
+      <h1 style="max-width:800px; margin:0 auto 14px;">Bài tập 25 – <span class="highlight">Web Template</span> & Kết quả Trắc nghiệm</h1>
+      <p class="hero-desc" style="margin:0 auto 24px;">
+        Học phần Thiết kế Web & Lập trình HTML – Tổng hợp giao diện Web Template chuẩn Responsive cùng minh chứng kết quả hoàn thành trắc nghiệm Chương 3 (CSS) và Chương 4 (JavaScript).
+      </p>
+      <div class="flex-center" style="flex-wrap:wrap;">
+        <a href="#ket-qua-bt25" class="btn btn-accent btn-lg">📸 Xem kết quả Chương 3 & 4</a>
+        <a href="trangchu.html" class="btn btn-outline-white btn-lg">← Về Trang cá nhân</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT PROOFS SECTION -->
+  <section class="section" id="ket-qua-bt25">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Minh chứng hoàn thành</span>
+        <h2>Kết quả Bài tập 25 – Chương 3 & Chương 4</h2>
+        <p>Nhấn vào từng ảnh để phóng to xem chi tiết kết quả chấm điểm.</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Chương 3 -->
+        <div class="result-proof-card">
+          <div class="result-proof-head">
+            <div>
+              <strong style="font-size:1.05rem;">📘 Kết quả Chương 3 – CSS</strong>
+              <div style="font-size:0.82rem; color:#BFDBFE;">Thiết kế Web & Lập trình HTML</div>
+            </div>
+            <span class="badge badge-success" style="font-size:0.9rem;">9.20 / 10 điểm</span>
+          </div>
+          <div class="result-proof-img-wrap" data-zoom="assets/images/bt25_chuong3.png" data-caption="Bài tập 25 – Kết quả Chương 3 (CSS): 46/50 câu đúng – 9.20/10 điểm">
+            <img src="assets/images/bt25_chuong3.png" alt="Kết quả Bài tập 25 Chương 3 - 46/50 câu đúng - 9.20/10" />
+          </div>
+          <div class="result-proof-foot">
+            <span>Trả lời đúng: <strong>46 / 50 câu hỏi</strong></span>
+            <span class="badge badge-medium">Hoàn thành xuất sắc</span>
+          </div>
+        </div>
+
+        <!-- Chương 4 -->
+        <div class="result-proof-card">
+          <div class="result-proof-head">
+            <div>
+              <strong style="font-size:1.05rem;">⚡ Kết quả Chương 4 – JavaScript</strong>
+              <div style="font-size:0.82rem; color:#BFDBFE;">Thiết kế Web & Lập trình HTML</div>
+            </div>
+            <span class="badge badge-success" style="font-size:0.9rem;">10.00 / 10 điểm</span>
+          </div>
+          <div class="result-proof-img-wrap" data-zoom="assets/images/bt25_chuong4.png" data-caption="Bài tập 25 – Kết quả Chương 4 (JavaScript): 50/50 câu đúng – 10.00/10 điểm">
+            <img src="assets/images/bt25_chuong4.png" alt="Kết quả Bài tập 25 Chương 4 - 50/50 câu đúng - 10.00/10" />
+          </div>
+          <div class="result-proof-foot">
+            <span>Trả lời đúng: <strong>50 / 50 câu hỏi</strong></span>
+            <span class="badge badge-success">Điểm tuyệt đối 10/10</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMPLATE FEATURES SECTION -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Đặc trưng Web Template</span>
+        <h2>Cấu trúc thành phần giao diện mẫu</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="stat-icon blue mb-2">📐</div>
+          <h3 style="color:var(--navy); margin-bottom:8px;">Bố cục Grid & Flexbox</h3>
+          <p class="text-muted">Phân chia cột khoa học, tự động co giãn linh hoạt trên máy tính, máy tính bảng và điện thoại.</p>
+        </div>
+        <div class="card">
+          <div class="stat-icon orange mb-2">🎨</div>
+          <h3 style="color:var(--navy); margin-bottom:8px;">Hệ thống biến màu CSS</h3>
+          <p class="text-muted">Quản lý màu sắc, bo góc và đổ bóng tập trung bằng CSS Custom Properties dễ bảo trì.</p>
+        </div>
+        <div class="card">
+          <div class="stat-icon green mb-2">🚀</div>
+          <h3 style="color:var(--navy); margin-bottom:8px;">Tốc độ tải siêu nhanh</h3>
+          <p class="text-muted">Thuần HTML5/CSS3 nhẹ nhàng, chạy trực tiếp bằng VS Code Live Server không cần thư viện ngoài.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="imgZoomModal">
+    <div class="modal-box" style="max-width:680px;">
+      <div class="modal-header">
+        <strong id="zoomCaption">Xem ảnh kết quả</strong>
+        <button type="button" class="modal-close" id="closeZoomModal">✕</button>
+      </div>
+      <div class="modal-body text-center" style="background:#F8FAFC;">
+        <img id="zoomImg" src="" alt="Ảnh phóng to" style="max-height:78vh; margin:0 auto; border-radius:10px; box-shadow:var(--shadow-md);" />
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Bài tập 25 – Web Template & Minh chứng kết quả Chương 3, 4</span>
+        <span><a href="trangchu.html">← Quay lại Trang chủ cá nhân</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    const modal = document.getElementById("imgZoomModal");
+    const zoomImg = document.getElementById("zoomImg");
+    const zoomCaption = document.getElementById("zoomCaption");
+
+    document.querySelectorAll(".result-proof-img-wrap").forEach((el) => {
+      el.addEventListener("click", () => {
+        zoomImg.src = el.dataset.zoom;
+        zoomCaption.textContent = el.dataset.caption;
+        modal.classList.add("open");
+      });
+    });
+
+    document.getElementById("closeZoomModal").addEventListener("click", () => {
+      modal.classList.remove("open");
+    });
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+  </script>
+</body>
+</html>

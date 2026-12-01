@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JAVA LEARNING HUB – Học Java, Luyện tư duy, Chinh phục lập trình</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.png" alt="JAVA LEARNING HUB Logo" />
+        <span>JAVA <span class="accent">LEARNING HUB</span></span>
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link active">Trang chủ</a>
+        <a href="gioithieu.html" class="nav-link">Giới thiệu</a>
+        <a href="ly-thuyet.html" class="nav-link">Chương học</a>
+        <a href="bai-tap.html" class="nav-link">Luyện tập</a>
+        <a href="kiem-tra.html" class="nav-link">Kiểm tra</a>
+        <a href="thi.html" class="nav-link">Thi</a>
+        <a href="trangchu.html" class="nav-link">Cá nhân</a>
+      </nav>
+      <div class="nav-actions">
+        <div id="navAuthArea">
+          <a href="login.html" class="btn btn-accent btn-sm">Đăng nhập</a>
+        </div>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Mở menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO BANNER -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">☕ Nền tảng EdTech Hỗ trợ Giảng dạy & Học tập Java</span>
+          <h1>Chinh phục <span class="highlight">Lập trình Java</span> từ cơ bản đến nâng cao</h1>
+          <p class="hero-slogan">Học Java – Luyện tư duy – Chinh phục lập trình.</p>
+          <p class="hero-desc">
+            Hệ thống học tập trực tuyến tích hợp đầy đủ 8 chương lý thuyết trọng tâm, ngân hàng bài tập phân cấp 4 mức độ, phòng kiểm tra – thi bấm giờ và cơ chế chấm điểm bộ test tự động ngay trên trình duyệt.
+          </p>
+          <div class="hero-actions">
+            <a href="ly-thuyet.html" class="btn btn-accent btn-lg">📘 Bắt đầu học ngay</a>
+            <a href="bai-tap.html" class="btn btn-outline-white btn-lg">💻 Luyện tập ngay</a>
+          </div>
+        </div>
+
+        <div class="hero-code-card">
+          <div class="code-card-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-filename">JavaLearningHub.java</span>
+          </div>
+          <pre><code><span class="tok-cm">// Khởi đầu hành trình lập trình Java chuyên nghiệp</span>
+<span class="tok-kw">public class</span> <span class="tok-type">JavaLearningHub</span> {
+    <span class="tok-kw">public static void</span> main(<span class="tok-type">String</span>[] args) {
+        <span class="tok-type">String</span> slogan = <span class="tok-str">"Học Java – Luyện tư duy"</span>;
+        <span class="tok-kw">int</span> chapters = <span class="tok-num">8</span>;
+        <span class="tok-kw">int</span> testCasesPerProblem = <span class="tok-num">5</span>;
+
+        System.out.println(slogan);
+        System.out.println(<span class="tok-str">"Điểm tối đa: "</span> + (testCasesPerProblem * <span class="tok-num">2</span>));
+    }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS STRIP -->
+    <section class="stats-strip">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue">📚</div>
+            <div>
+              <div class="stat-value">8 Chương</div>
+              <div class="stat-label">Lý thuyết & ví dụ chuẩn</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange">🧩</div>
+            <div>
+              <div class="stat-value" id="statExerciseCount">12+</div>
+              <div class="stat-label">Bài tập 4 mức độ (5 test/bài)</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">📝</div>
+            <div>
+              <div class="stat-value" id="statAssessmentCount">4 đề</div>
+              <div class="stat-label">Đề kiểm tra & Đề thi mẫu</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon navy">🎓</div>
+            <div>
+              <div class="stat-value" id="statStudentCount">120+</div>
+              <div class="stat-label">Học viên đang luyện tập</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSE INTRODUCTION -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Về môn học</span>
+          <h2>Giới thiệu môn Lập trình Java</h2>
+          <p>Lập trình Java là học phần nền tảng giúp sinh viên xây dựng tư duy thuật toán vững chắc và làm chủ lập trình hướng đối tượng (OOP).</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="stat-icon blue mb-2">🏛️</div>
+            <h3 style="color:var(--navy); margin-bottom:8px;">Tư duy Hướng đối tượng chuẩn</h3>
+            <p class="text-muted">Hiểu sâu Class, Object, Đóng gói, Kế thừa, Đa hình và Trừu tượng qua ví dụ thực tế gần gũi.</p>
+          </div>
+          <div class="card">
+            <div class="stat-icon orange mb-2">⚡</div>
+            <h3 style="color:var(--navy); margin-bottom:8px;">Thực hành & Chấm test tự động</h3>
+            <p class="text-muted">Mỗi bài tập gồm 5 bộ test (2 điểm/test), tự động kiểm tra đầu ra và lưu lịch sử chi tiết ngay trên trình duyệt.</p>
+          </div>
+          <div class="card">
+            <div class="stat-icon green mb-2">👩‍🏫</div>
+            <h3 style="color:var(--navy); margin-bottom:8px;">Hỗ trợ Giảng viên toàn diện</h3>
+            <p class="text-muted">Phân quyền rõ ràng cho Giáo viên tạo bài tập, cấu hình test case, ra đề kiểm tra, đề thi và theo dõi bảng điểm sinh viên.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 CHAPTERS SHOWCASE -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Lộ trình 8 chương</span>
+          <h2>Hệ thống Chương học Java bài bản</h2>
+          <p>Mỗi chương gồm bài giảng chi tiết, source code minh họa, giải thích từng dòng, bài tập thực hành và đánh dấu hoàn thành.</p>
+        </div>
+
+        <div class="grid-4">
+          <a href="ly-thuyet.html?chuong=1" class="card chapter-card">
+            <span class="chapter-num">Chương 1</span>
+            <h3>Tổng quan về Java</h3>
+            <p>Giới thiệu Java, đặc điểm JVM, cài đặt JDK và cấu trúc chương trình đầu tiên.</p>
+            <div class="chapter-meta"><span>4 bài học</span><span style="color:var(--blue);font-weight:600;">Học ngay →</span></div>
+          </a>
+          <a href="ly-thuyet.html?chuong=2" class="card chapter-card">
+            <span class="chapter-num">Chương 2</span>
+            <h3>Biến, kiểu dữ liệu & toán tử</h3>
+            <p>Khai báo biến, kiểu nguyên thủy, ép kiểu (casting) và nhóm toán tử Java.</p>
+            <div class="chapter-meta"><span>4 bài học</span><span style="color:var(--blue);font-weight:600;">Học ngay →</span></div>
+          </a>
+          <a href="ly-thuyet.html?chuong=3" class="card chapter-card">
+            <span class="chapter-num">Chương 3</span>
+            <h3>Cấu trúc điều khiển</h3>
+            <p>Câu lệnh rẽ nhánh if-else, switch-case, vòng lặp for, while và do-while.</p>
+            <div class="chapter-meta"><span>4 bài học</span><span style="color:var(--blue);font-weight:600;">Học ngay →</span></div>
+          </a>
+          <a href="ly-thuyet.html?chuong=4" class="card chapter-card">
+            <span class="chapter-num">Chương 4</span>
+            <h3>Mảng và chuỗi</h3>
+            <p>Mảng 1 chiều, mảng 2 chiều, đối tượng String và các phương thức xử lý chuỗi.</p>
+            <div class="chapter-meta"><span>4 bài học</span><span style="color:var(--blue);font-weight:600;">Học ngay →</span></div>
+          </a>
+          <a href="ly-thuyet.html?chuong=5" class="card chapter-card">
+            <span class="chapter-num">Chương 5</span>
+            <h3>Lập trình hướng đối tượng</h3>
+            <p>Class, Object, Constructor, Encapsulation, Inheritance, Polymorphism, Abstraction.</p>
+            <div class="chapter-meta"><span>6 bài học</span><span style="color:var(--blue);font-weight:600;">Học ngay →</span></div>
+          </a>
+          <a href="ly-thuyet.html?chuong=6" class="card chapter-card">
+            <span class="chapter-num">Chương 6</span>
+            <h3>Phương thức & Ngoại lệ</h3>
+            <p>Khai báo phương thức, Method Overloading, Try-Catch-Finally và Exception.</p>
+            <div class="chapter-meta"><span>5 bài học</span><span style="color:var(--blue);font-weight:600;">Học ngay →</span></div>
+          </a>
+          <a href="ly-thuyet.html?chuong=7" class="card chapter-card">
+            <span class="chapter-num">Chương 7</span>
+            <h3>Collections và File</h3>
+            <p>ArrayList, HashMap, Set, đọc ghi file và xử lý tập dữ liệu trong Java.</p>
+            <div class="chapter-meta"><span>5 bài học</span><span style="color:var(--blue);font-weight:600;">Học ngay →</span></div>
+          </a>
+          <a href="ly-thuyet.html?chuong=8" class="card chapter-card">
+            <span class="chapter-num">Chương 8</span>
+            <h3>Lập trình nâng cao</h3>
+            <p>Thread, Runnable, Generic, Lambda Expression và kết nối JDBC cơ bản.</p>
+            <div class="chapter-meta"><span>5 bài học</span><span style="color:var(--blue);font-weight:600;">Học ngay →</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS OF LEARNING JAVA -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Giá trị thực tiễn</span>
+          <h2>Lợi ích khi làm chủ Lập trình Java</h2>
+          <p>Trang bị nền tảng vững chắc cho học tập, đồ án tốt nghiệp và cơ hội nghề nghiệp ngành Công nghệ thông tin.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card flex gap-md" style="align-items:flex-start;">
+            <div class="stat-icon blue">🌐</div>
+            <div>
+              <h3 style="color:var(--navy); margin-bottom:6px;">Nhu cầu tuyển dụng hàng đầu</h3>
+              <p class="text-muted">Java là ngôn ngữ cốt lõi tại hầu hết ngân hàng, doanh nghiệp lớn, hệ thống thương mại điện tử và nền tảng Backend Spring Boot.</p>
+            </div>
+          </div>
+          <div class="card flex gap-md" style="align-items:flex-start;">
+            <div class="stat-icon orange">📱</div>
+            <div>
+              <h3 style="color:var(--navy); margin-bottom:6px;">Hệ sinh thái đa nền tảng</h3>
+              <p class="text-muted">Từ ứng dụng Web, Microservices, di động Android đến hệ thống Big Data (Hadoop, Spark) đều xây dựng mạnh mẽ trên hệ sinh thái JVM.</p>
+            </div>
+          </div>
+          <div class="card flex gap-md" style="align-items:flex-start;">
+            <div class="stat-icon green">🧠</div>
+            <div>
+              <h3 style="color:var(--navy); margin-bottom:6px;">Rèn luyện tư duy chặt chẽ</h3>
+              <p class="text-muted">Cú pháp tường minh, kiểu dữ liệu tĩnh và OOP chuẩn mực giúp người học dễ dàng tiếp cận C#, Kotlin, TypeScript hay C++ sau này.</p>
+            </div>
+          </div>
+          <div class="card flex gap-md" style="align-items:flex-start;">
+            <div class="stat-icon navy">🏆</div>
+            <div>
+              <h3 style="color:var(--navy); margin-bottom:6px;">Sẵn sàng cho kỳ thi & dự án</h3>
+              <p class="text-muted">Luyện tập liên tục qua phòng Kiểm tra và Thi bấm giờ trên JAVA LEARNING HUB giúp tối ưu tốc độ và độ chính xác khi giải bài.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand mb-2">
+            <img src="assets/images/logo.png" alt="Logo" />
+            <span>JAVA <span class="accent">LEARNING HUB</span></span>
+          </a>
+          <p style="font-size:0.9rem; margin-top:10px;">
+            Học Java – Luyện tư duy – Chinh phục lập trình. Nền tảng hỗ trợ dạy và học môn Lập trình Java hiện đại chạy trực tiếp trên trình duyệt.
+          </p>
+        </div>
+        <div>
+          <h4>Học tập</h4>
+          <ul>
+            <li><a href="ly-thuyet.html">8 Chương lý thuyết</a></li>
+            <li><a href="bai-tap.html">Ngân hàng bài tập</a></li>
+            <li><a href="kiem-tra.html">Phòng Kiểm tra</a></li>
+            <li><a href="thi.html">Phòng Thi trực tuyến</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Quản trị & Kết quả</h4>
+          <ul>
+            <li><a href="ket-qua.html">Lịch sử kết quả SV</a></li>
+            <li><a href="quan-ly-bai-tap.html">Quản lý bài tập (GV)</a></li>
+            <li><a href="quan-ly-de-thi.html">Quản lý đề thi (GV)</a></li>
+            <li><a href="quan-ly-ket-qua.html">Quản lý điểm số (GV)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Liên kết dự án</h4>
+          <ul>
+            <li><a href="trangchu.html">Trang chủ cá nhân</a></li>
+            <li><a href="gioithieu.html">Giới thiệu hệ thống</a></li>
+            <li><a href="login.html">Đăng nhập tài khoản</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 JAVA LEARNING HUB – Bài tập 27: Website hỗ trợ dạy học môn Lập trình Java.</span>
+        <span>HTML5 • CSS3 • JavaScript • LocalStorage</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

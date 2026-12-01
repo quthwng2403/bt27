@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý Kết quả Sinh viên – JAVA LEARNING HUB</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body data-page="teacher-results">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.png" alt="Logo" />
+        <span>JAVA <span class="accent">LEARNING HUB</span></span>
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Trang chủ</a>
+        <a href="ly-thuyet.html" class="nav-link">Chương học</a>
+        <a href="bai-tap.html" class="nav-link">Luyện tập</a>
+        <a href="kiem-tra.html" class="nav-link">Kiểm tra</a>
+        <a href="thi.html" class="nav-link">Thi</a>
+      </nav>
+      <div class="nav-actions">
+        <div id="navAuthArea"></div>
+        <button type="button" class="nav-toggle" id="navToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="teacher-nav">
+    <div class="container teacher-nav-links">
+      <a href="quan-ly-bai-tap.html">📚 Quản lý Bài tập & Bộ test</a>
+      <a href="quan-ly-de-thi.html">📝 Tạo Đề kiểm tra & Đề thi</a>
+      <a href="quan-ly-ket-qua.html" class="active">📊 Quản lý Kết quả Sinh viên</a>
+    </div>
+  </div>
+
+  <section class="page-banner" style="padding:32px 0;">
+    <div class="container">
+      <h1>Quản lý Kết quả & Bảng điểm Sinh viên</h1>
+      <p>Theo dõi danh sách sinh viên nộp bài, lọc theo điểm số hoặc hình thức và xem chi tiết mã nguồn cùng kết quả từng bộ test.</p>
+    </div>
+  </section>
+
+  <main class="section" style="padding-top:32px;">
+    <div class="container">
+      <div class="grid-3 mb-3">
+        <div class="stat-card">
+          <div class="stat-icon blue">📥</div>
+          <div>
+            <div class="stat-value" id="kpiTotalSubmissions">0</div>
+            <div class="stat-label">Tổng bài đã nộp</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange">📈</div>
+          <div>
+            <div class="stat-value" id="kpiAvgScore">0.0 / 10</div>
+            <div class="stat-label">Điểm trung bình lớp</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">🏅</div>
+          <div>
+            <div class="stat-value" id="kpiPassRate">0%</div>
+            <div class="stat-label">Tỷ lệ hoàn thành</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="resultSearchInput" class="form-control" style="max-width:300px;" placeholder="🔍 Tìm MSSV, Họ tên, Tên đề..." />
+        <select id="resultTypeFilter" class="form-control" style="max-width:190px;">
+          <option value="all">Tất cả hình thức</option>
+          <option value="Thi">Thi</option>
+          <option value="Kiểm tra">Kiểm tra</option>
+          <option value="Luyện tập">Luyện tập</option>
+        </select>
+        <select id="resultScoreFilter" class="form-control" style="max-width:190px;">
+          <option value="all">Tất cả mức điểm</option>
+          <option value="high">Giỏi (≥ 8.0 điểm)</option>
+          <option value="pass">Hoàn thành (≥ 5.0 điểm)</option>
+          <option value="fail">Chưa đạt (&lt; 5.0 điểm)</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Mã sinh viên</th>
+              <th>Họ và tên</th>
+              <th>Tên bài kiểm tra / Bài thi</th>
+              <th>Số bài đã làm</th>
+              <th>Điểm số</th>
+              <th>Thời gian nộp</th>
+              <th>Trạng thái</th>
+              <th>Chi tiết</th>
+            </tr>
+          </thead>
+          <tbody id="resultsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="resultDetailModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong id="resModalTitle">Chi tiết bài làm sinh viên</strong>
+        <button type="button" class="modal-close" id="closeResultModal">✕</button>
+      </div>
+      <div class="modal-body" id="resModalBody"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 JAVA LEARNING HUB – Quản lý Kết quả Giáo viên</span>
+        <span>Dữ liệu đồng bộ qua LocalStorage</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/exam.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý Đề kiểm tra & Đề thi – JAVA LEARNING HUB</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.png" alt="Logo" />
+        <span>JAVA <span class="accent">LEARNING HUB</span></span>
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Trang chủ</a>
+        <a href="ly-thuyet.html" class="nav-link">Chương học</a>
+        <a href="bai-tap.html" class="nav-link">Luyện tập</a>
+        <a href="kiem-tra.html" class="nav-link">Kiểm tra</a>
+        <a href="thi.html" class="nav-link">Thi</a>
+      </nav>
+      <div class="nav-actions">
+        <div id="navAuthArea"></div>
+        <button type="button" class="nav-toggle" id="navToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="teacher-nav">
+    <div class="container teacher-nav-links">
+      <a href="quan-ly-bai-tap.html">📚 Quản lý Bài tập & Bộ test</a>
+      <a href="quan-ly-de-thi.html" class="active">📝 Tạo Đề kiểm tra & Đề thi</a>
+      <a href="quan-ly-ket-qua.html">📊 Quản lý Kết quả Sinh viên</a>
+    </div>
+  </div>
+
+  <section class="page-banner" style="padding:32px 0;">
+    <div class="container">
+      <h1>Tạo & Giao Đề kiểm tra / Đề thi</h1>
+      <p>Chọn bài tập từ ngân hàng đã tạo, thiết lập thời gian làm bài, lưu LocalStorage và giao đề trực tiếp đến trang Kiểm tra & Thi của sinh viên.</p>
+    </div>
+  </section>
+
+  <main class="section" style="padding-top:32px;">
+    <div class="container">
+      <div class="grid-2 mb-3">
+        <!-- CREATE QUIZ -->
+        <div class="card-static">
+          <h2 style="color:var(--navy); font-size:1.2rem; margin-bottom:14px;">📝 Tạo Đề kiểm tra mới</h2>
+          <form id="createQuizForm">
+            <div class="form-group">
+              <label class="form-label" for="quizTitle">Tên đề kiểm tra *</label>
+              <input type="text" id="quizTitle" class="form-control" placeholder="Ví dụ: Kiểm tra 15 phút – Vòng lặp" required />
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="quizDuration">Thời gian làm bài (phút) *</label>
+                <input type="number" id="quizDuration" class="form-control" min="5" max="180" value="15" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="quizLevelFilter">Lọc bài tập theo mức độ</label>
+                <select id="quizLevelFilter" class="form-control">
+                  <option value="Tất cả">Tất cả mức độ</option>
+                  <option value="Dễ">Dễ</option>
+                  <option value="Trung bình">Trung bình</option>
+                  <option value="Khó">Khó</option>
+                  <option value="Nâng cao">Nâng cao</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Chọn bài tập đưa vào đề kiểm tra *</label>
+              <div id="quizExerciseCheckboxes" style="max-height:220px; overflow-y:auto; padding:6px; background:var(--bg); border-radius:8px;"></div>
+            </div>
+            <div class="form-group">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                <input type="checkbox" id="quizAssignNow" checked />
+                <span>Giao đề ngay cho sinh viên</span>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">💾 Lưu & Giao Đề kiểm tra</button>
+          </form>
+        </div>
+
+        <!-- CREATE EXAM (2-3 exercises) -->
+        <div class="card-static">
+          <h2 style="color:var(--navy); font-size:1.2rem; margin-bottom:14px;">🏆 Tạo Đề thi mới (2 đến 3 bài tập)</h2>
+          <form id="createExamForm">
+            <div class="form-group">
+              <label class="form-label" for="examTitle">Tên đề thi *</label>
+              <input type="text" id="examTitle" class="form-control" placeholder="Ví dụ: Đề thi Cuối kỳ Java – Ca 1" required />
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="examLevelSelect">Mức độ đề thi *</label>
+                <select id="examLevelSelect" class="form-control">
+                  <option value="Dễ">Dễ</option>
+                  <option value="Trung bình" selected>Trung bình</option>
+                  <option value="Khó">Khó</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="examDuration">Thời gian thi (phút) *</label>
+                <input type="number" id="examDuration" class="form-control" min="15" max="180" value="60" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="examLevelFilter">Lọc danh sách bài tập theo mức độ</label>
+              <select id="examLevelFilter" class="form-control mb-1">
+                <option value="Tất cả">Tất cả mức độ</option>
+                <option value="Dễ">Dễ</option>
+                <option value="Trung bình">Trung bình</option>
+                <option value="Khó">Khó</option>
+                <option value="Nâng cao">Nâng cao</option>
+              </select>
+              <div id="examExerciseCheckboxes" style="max-height:190px; overflow-y:auto; padding:6px; background:var(--bg); border-radius:8px;"></div>
+            </div>
+            <div class="form-group">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                <input type="checkbox" id="examAssignNow" checked />
+                <span>Giao đề thi ngay cho sinh viên</span>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-accent" style="width:100%;">💾 Lưu & Giao Đề thi</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- LIST TABLES -->
+      <div class="card-static mb-3">
+        <h3 style="color:var(--navy); margin-bottom:12px;">📋 Danh sách Đề kiểm tra đã tạo</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Tên đề kiểm tra</th>
+                <th>Mức độ</th>
+                <th>Số bài</th>
+                <th>Thời gian</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="quizListTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-static">
+        <h3 style="color:var(--navy); margin-bottom:12px;">🏆 Danh sách Đề thi đã tạo</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Tên đề thi</th>
+                <th>Mức độ</th>
+                <th>Số bài</th>
+                <th>Thời gian</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="examListTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 JAVA LEARNING HUB – Quản lý Đề kiểm tra & Đề thi</span>
+        <span><a href="quan-ly-ket-qua.html">Xem Kết quả Sinh viên →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/exam.js"></script>
+</body>
+</html>
